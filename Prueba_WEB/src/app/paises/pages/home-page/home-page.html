@@ -1,0 +1,63 @@
+<div class="min-h-screen bg-slate-50 text-slate-800 font-sans">
+
+  <header class="px-6 py-5 bg-red-600 shadow-md border-b-4 border-red-700 flex items-center justify-between">
+    <h1 class="text-3xl font-black text-white uppercase tracking-wider flex items-center gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-yellow-400 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z" clip-rule="evenodd" />
+      </svg>
+      Paises - Programación WEB -Prueba- 
+      Sebastián Aníbal Alvarado Muñoz
+      Computación
+      https://github.com/sebmrd/PPW-Prueba-WEB
+    </h1>
+
+    @if (paisesResource.value(); as data) {
+      <span class="px-4 py-1.5 rounded-full bg-white text-red-600 text-sm font-bold shadow-inner hidden md:flex border-2 border-red-200">
+        {{ data.count }} encontrados
+      </span>
+    }
+  </header>
+
+  <section class="container mx-auto px-4 sm:px-6 py-10 sm:py-12">
+
+    @if (paisesResource.isLoading()) {
+      <div class="flex justify-center py-32">
+        <span class="loading loading-spinner loading-lg text-red-600"></span>
+      </div>
+    }
+
+    @if (paisesResource.error()) {
+      <div role="alert" class="mx-auto max-w-lg bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-md shadow-sm text-center font-medium">
+        Error al cargar datos
+      </div>
+    }
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 mt-4">
+      @if (paisesResource.value(); as data) {
+        @for (pais of data.results; track pais.name) {
+          <article class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border-2 border-slate-100 hover:border-red-300 transition-all duration-300 hover:-translate-y-2 overflow-hidden">
+
+            <div class="p-6 flex justify-center bg-slate-100/80 group-hover:bg-red-50 transition-colors relative">
+              <img
+                class="w-32 h-32 drop-shadow-lg group-hover:scale-125 transition-transform duration-300 z-10"
+                [src]="'https://restcountries.com/v3.1/all?fields=name,capital,flags' + getPaisesId(pais.url) + '.png'"
+                [alt]="pais.name" />
+            </div>
+
+            <div class="p-5 text-center bg-white">
+              <h2 class="text-lg font-extrabold capitalize mb-4 text-slate-700">{{ pais.name }}</h2>
+              <a
+                [routerLink]="['/pais', getPaisesId(pais.url)]"
+                class="inline-block w-full px-4 py-2.5 rounded-full bg-red-50 text-red-600 font-bold text-sm hover:bg-red-600 hover:text-white transition-colors duration-300 ring-1 ring-red-200 hover:ring-red-600">
+                Ver más
+              </a>
+            </div>
+
+          </article>
+        }
+      }
+    </div>
+
+  </section>
+
+</div>
